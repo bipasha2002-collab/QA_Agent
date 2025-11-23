@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.DS_Store
+
+# Local vector store artifacts
+vector_db/store/index.faiss
+vector_db/store/metadata.json
+
+# Streamlit and Selenium outputs
+selenium_scripts/*.py
+selenium_scripts/*.log
