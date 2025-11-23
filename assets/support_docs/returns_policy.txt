@@ -1,0 +1,8 @@
+Ocean Shop Return Policy
+=========================
+
+1. Customers may request a refund within 30 days of purchase if the item is unused.
+2. Shipping fees are non-refundable unless the product is defective.
+3. Express shipping guarantees delivery within 2 business days.
+4. Support team must acknowledge all refund tickets within 24 hours.
+5. QA teams should verify that discount codes never stack during refund workflows.

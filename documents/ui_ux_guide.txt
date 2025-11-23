@@ -1,0 +1,10 @@
+UI/UX Guidelines for E-Shop Checkout Page
+
+1. Input fields must show red-colored inline error messages when validation fails.
+2. The "Pay Now" button must be green (#28a745).
+3. The cart summary should be displayed on the right side of the page.
+4. Buttons must have rounded corners.
+5. All form labels should be left-aligned.
+6. Shipping method and payment method radio buttons must be grouped clearly.
+7. Success message "Payment Successful!" must appear in a green box.
+

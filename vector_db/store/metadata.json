@@ -1,0 +1,52 @@
+[
+  {
+    "document": "api_endpoints.json",
+    "chunk_id": 0,
+    "text": "{ \"POST /apply_coupon\": { \"description\": \"Validates the discount code and returns updated cart total.\", \"payload\": { \"discount_code\": \"string\" }, \"response\": { \"valid\": \"boolean\", \"discount_percentage\": \"number\" } }, \"POST /submit_order\": { \"description\": \"Submits user details and order information.\", \"payload\": { \"name\": \"string\", \"email\": \"string\", \"address\": \"string\", \"shipping_method\": \"string\", \"payment_method\": \"string\" }, \"response\": { \"status\": \"string\", \"order_id\": \"string\" } } }"
+  },
+  {
+    "document": "business_rules.txt",
+    "chunk_id": 0,
+    "text": "Business Rules for E-Shop Checkout 1. If Express Shipping is selected, $10 must be added to the final total. 2. Discount applies before adding shipping cost. 3. If any required field is empty, the user must be blocked from placing the order. 4. All inputs must be sanitized to prevent invalid submissions. 5. Payment should only proceed after successful form validation."
+  },
+  {
+    "document": "product_specs.md",
+    "chunk_id": 0,
+    "text": "# Product Specifications: E-Shop Checkout ## Discount Rules - The discount code **SAVE15** applies a **15% discount** on the cart total. - Only one discount code can be applied at a time. - Discount code is case-insensitive. ## Shipping Rules - Standard Shipping: **Free** - Express Shipping: **$10** ## Cart Rules - Users can add multiple items to the cart. - Quantity updates must automatically update the total price. - Cart total must include discounts and shipping. ## Payment Rules - Available payment options: **Credit Card** and **PayPal**. - Payment button should only activate when all required form fields are valid. ## Form Validation Rules - Name, Email, and Address are mandatory. - Email must be a valid email address. - Inline error messages must appear below invalid fields."
+  },
+  {
+    "document": "test_data_examples.txt",
+    "chunk_id": 0,
+    "text": "Example Items: - Laptop Sleeve: $20 - Mouse Pad: $10 - USB Cable: $5 Example Valid User: - Name: John Doe - Email: john@example.com - Address: 221B Baker Street Valid Discount Code: - SAVE15"
+  },
+  {
+    "document": "ui_ux_guide.txt",
+    "chunk_id": 0,
+    "text": "UI/UX Guidelines for E-Shop Checkout Page 1. Input fields must show red-colored inline error messages when validation fails. 2. The \"Pay Now\" button must be green (#28a745). 3. The cart summary should be displayed on the right side of the page. 4. Buttons must have rounded corners. 5. All form labels should be left-aligned. 6. Shipping method and payment method radio buttons must be grouped clearly. 7. Success message \"Payment Successful!\" must appear in a green box."
+  },
+  {
+    "document": "api_endpoints.json",
+    "chunk_id": 0,
+    "text": "{ \"POST /apply_coupon\": { \"description\": \"Validates the discount code and returns updated cart total.\", \"payload\": { \"discount_code\": \"string\" }, \"response\": { \"valid\": \"boolean\", \"discount_percentage\": \"number\" } }, \"POST /submit_order\": { \"description\": \"Submits user details and order information.\", \"payload\": { \"name\": \"string\", \"email\": \"string\", \"address\": \"string\", \"shipping_method\": \"string\", \"payment_method\": \"string\" }, \"response\": { \"status\": \"string\", \"order_id\": \"string\" } } }"
+  },
+  {
+    "document": "business_rules.txt",
+    "chunk_id": 0,
+    "text": "Business Rules for E-Shop Checkout 1. If Express Shipping is selected, $10 must be added to the final total. 2. Discount applies before adding shipping cost. 3. If any required field is empty, the user must be blocked from placing the order. 4. All inputs must be sanitized to prevent invalid submissions. 5. Payment should only proceed after successful form validation."
+  },
+  {
+    "document": "product_specs.md",
+    "chunk_id": 0,
+    "text": "# Product Specifications: E-Shop Checkout ## Discount Rules - The discount code **SAVE15** applies a **15% discount** on the cart total. - Only one discount code can be applied at a time. - Discount code is case-insensitive. ## Shipping Rules - Standard Shipping: **Free** - Express Shipping: **$10** ## Cart Rules - Users can add multiple items to the cart. - Quantity updates must automatically update the total price. - Cart total must include discounts and shipping. ## Payment Rules - Available payment options: **Credit Card** and **PayPal**. - Payment button should only activate when all required form fields are valid. ## Form Validation Rules - Name, Email, and Address are mandatory. - Email must be a valid email address. - Inline error messages must appear below invalid fields."
+  },
+  {
+    "document": "test_data_examples.txt",
+    "chunk_id": 0,
+    "text": "Example Items: - Laptop Sleeve: $20 - Mouse Pad: $10 - USB Cable: $5 Example Valid User: - Name: John Doe - Email: john@example.com - Address: 221B Baker Street Valid Discount Code: - SAVE15"
+  },
+  {
+    "document": "ui_ux_guide.txt",
+    "chunk_id": 0,
+    "text": "UI/UX Guidelines for E-Shop Checkout Page 1. Input fields must show red-colored inline error messages when validation fails. 2. The \"Pay Now\" button must be green (#28a745). 3. The cart summary should be displayed on the right side of the page. 4. Buttons must have rounded corners. 5. All form labels should be left-aligned. 6. Shipping method and payment method radio buttons must be grouped clearly. 7. Success message \"Payment Successful!\" must appear in a green box."
+  }
+]

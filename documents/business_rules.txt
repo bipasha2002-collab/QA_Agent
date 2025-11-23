@@ -1,0 +1,7 @@
+Business Rules for E-Shop Checkout
+
+1. If Express Shipping is selected, $10 must be added to the final total.
+2. Discount applies before adding shipping cost.
+3. If any required field is empty, the user must be blocked from placing the order.
+4. All inputs must be sanitized to prevent invalid submissions.
+5. Payment should only proceed after successful form validation.

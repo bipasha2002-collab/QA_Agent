@@ -1,0 +1,22 @@
+{
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "title": "Baseline checkout",
+      "description": "Customer purchases a single item with standard shipping and no discount.",
+      "expected_result": "Success banner is visible and total equals item price."
+    },
+    {
+      "id": "SCN-002",
+      "title": "Discounted express checkout",
+      "description": "Customer uses SAVE15 code and selects express shipping.",
+      "expected_result": "Total reflects 15% discount plus $15 express fee."
+    },
+    {
+      "id": "SCN-003",
+      "title": "Validation errors",
+      "description": "Form submission with missing address triggers inline validation messages.",
+      "expected_result": "Address error renders in red and payment is blocked."
+    }
+  ]
+}

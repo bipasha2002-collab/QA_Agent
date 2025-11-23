@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Shop Checkout</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f8f8f8; }
+        .container { display: flex; gap: 40px; }
+        .products, .cart, .form-section { background: #fff; padding: 20px; border-radius: 8px; width: 45%; }
+        button { padding: 8px 14px; cursor: pointer; background: #3498db; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #2980b9; }
+        #payNow { background: #28a745; } /* Pay Now button must be green */
+        .error { color: red; font-size: 14px; display: none; }
+        .success { color: green; font-size: 18px; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+<h1>E-Shop Checkout</h1>
+
+<div class="container">
+    <!-- Product List -->
+    <div class="products">
+        <h2>Products</h2>
+        <div>
+            <p>Laptop Sleeve - $20 <button onclick="addToCart('Laptop Sleeve', 20)">Add to Cart</button></p>
+            <p>Mouse Pad - $10 <button onclick="addToCart('Mouse Pad', 10)">Add to Cart</button></p>
+            <p>USB Cable - $5 <button onclick="addToCart('USB Cable', 5)">Add to Cart</button></p>
+        </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart">
+        <h2>Cart Summary</h2>
+        <ul id="cartList"></ul>
+
+        <p>
+            Discount Code:
+            <input type="text" id="discountCode">
+            <button onclick="applyDiscount()">Apply</button>
+        </p>
+        <p id="discountMsg" class="error">Invalid discount code.</p>
+
+        <h3>Total: $<span id="totalPrice">0</span></h3>
+    </div>
+</div>
+
+<br>
+
+<!-- User Form -->
+<div class="form-section">
+    <h2>User Details</h2>
+
+    <label>Name:</label>
+    <input id="name"><br>
+    <p id="nameErr" class="error">Name is required.</p>
+
+    <label>Email:</label>
+    <input id="email"><br>
+    <p id="emailErr" class="error">Valid email is required.</p>
+
+    <label>Address:</label>
+    <input id="address"><br>
+    <p id="addressErr" class="error">Address is required.</p>
+
+    <h3>Shipping Method</h3>
+    <label><input type="radio" name="ship" value="standard" checked> Standard (Free)</label><br>
+    <label><input type="radio" name="ship" value="express"> Express ($10)</label><br>
+
+    <h3>Payment Method</h3>
+    <label><input type="radio" name="payment" value="card" checked> Credit Card</label><br>
+    <label><input type="radio" name="payment" value="paypal"> PayPal</label><br>
+
+    <br>
+    <button id="payNow" onclick="processPayment()">Pay Now</button>
+
+    <p id="successMsg" class="success">Payment Successful!</p>
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+    let discountApplied = false;
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        total += price;
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const cartList = document.getElementById("cartList");
+        cartList.innerHTML = "";
+        cart.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = `${item.name} - $${item.price}`;
+            cartList.appendChild(li);
+        });
+        document.getElementById("totalPrice").innerText = total.toFixed(2);
+    }
+
+    function applyDiscount() {
+        const code = document.getElementById("discountCode").value.trim().toUpperCase();
+        const discountMsg = document.getElementById("discountMsg");
+
+        if (code === "SAVE15" && !discountApplied) {
+            const discount = total * 0.15;
+            total -= discount;
+            discountApplied = true;
+            updateCartUI();
+            discountMsg.style.display = "none";
+        } else {
+            discountMsg.style.display = "block";
+        }
+    }
+
+    function validateForm() {
+        let valid = true;
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const address = document.getElementById("address").value.trim();
+
+        document.getElementById("nameErr").style.display = name ? "none" : "block";
+        document.getElementById("emailErr").style.display = email.includes("@") ? "none" : "block";
+        document.getElementById("addressErr").style.display = address ? "none" : "block";
+
+        if (!name || !email.includes("@") || !address) {
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    function processPayment() {
+        if (!validateForm()) return;
+
+        const shipping = document.querySelector('input[name="ship"]:checked').value;
+        if (shipping === "express") {
+            total += 10;
+            updateCartUI();
+        }
+
+        document.getElementById("successMsg").style.display = "block";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+Example Items:
+- Laptop Sleeve: $20
+- Mouse Pad: $10
+- USB Cable: $5
+
+Example Valid User:
+- Name: John Doe
+- Email: john@example.com
+- Address: 221B Baker Street
+
+Valid Discount Code:
+- SAVE15
+

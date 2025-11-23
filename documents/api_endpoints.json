@@ -1,0 +1,26 @@
+{
+  "POST /apply_coupon": {
+    "description": "Validates the discount code and returns updated cart total.",
+    "payload": {
+      "discount_code": "string"
+    },
+    "response": {
+      "valid": "boolean",
+      "discount_percentage": "number"
+    }
+  },
+  "POST /submit_order": {
+    "description": "Submits user details and order information.",
+    "payload": {
+      "name": "string",
+      "email": "string",
+      "address": "string",
+      "shipping_method": "string",
+      "payment_method": "string"
+    },
+    "response": {
+      "status": "string",
+      "order_id": "string"
+    }
+  }
+}
